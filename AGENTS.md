@@ -102,3 +102,12 @@ Append every agent action to the log. Include the date, agent or task name, bran
 - Files: `docs/seo/cpp-batch-3-keyword-clusters.md`, `docs/seo/cpp-batch-3-blog-drafts-outline.md`, `docs/reports/cpp-batch-2-validation-and-deployment-summary.md`
 - Result: PR #3 merged with SHA `57c3083e438e3cfac1b20daddee607defb6136d0`. Batch 3 planning files exist on the named branch. Live SE Ranking, Cloudflare Pages and HubSpot checks remain account-dependent.
 - Next action: Validate the Batch 3 clusters in SE Ranking, collect approved evidence and draft the selected articles in a separate content batch.
+
+### 2026-11-28, Batch 3 first blog publication
+
+- Agent or task: Manus, CPP website upgrade
+- Branch: `batch-3-seo-plan`
+- Action: Built the reusable static blog template, created the first crawler-readable pool leak assessment route, and added the route to the sitemap.
+- Files: `docs/website/cpp-blog-static-template.html`, `blog/pool-leak-assessment-cape-town/index.html`, `sitemap.xml`
+- Result: HTML metadata, one-H1, local-link, asset, JSON-LD, sitemap XML, JavaScript syntax and writing-audit checks passed. The route uses the existing CPP partials, stylesheet, Tailwind CDN, canonical metadata, social metadata, BlogPosting JSON-LD, internal service links and a WhatsApp enquiry CTA.
+- Next action: Commit and push the publication batch, then deploy through Cloudflare Pages when project access is available.
