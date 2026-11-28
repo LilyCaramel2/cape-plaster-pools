@@ -1,0 +1,95 @@
+# Cape Plaster & Pools repository agent board
+
+## Read first
+
+Every agent reads this file before inspecting or changing the repository. Every agent checks the current agents-board issue before starting work. Issue #1 is occupied by the repository's first pull request. GitHub assigned the agents board to Issue #2. Issue #2 records current work, completed work, active work, open risks, branch previews, test status and next actions.
+
+## Current repository state
+
+- Repository: `LilyCaramel2/cape-plaster-pools`
+- Production origin: `https://www.capeplasterandpools.co.za/`
+- Hosting authority: Cloudflare Pages
+- Primary branch: `main`
+- Batch 1 commit: `1f23882 Build Batch 1 core service pages`
+- Batch 1 routes: pool renovation, pool replastering, pool repairs, plastering, paving and stonework, home maintenance
+- Batch 1 status: pushed to `origin/main`; static checks passed
+- HubSpot function: `functions/api/lead.js`; deployment and live CRM tests remain open
+- SEO plan: `docs/seo/cpp-se-ranking-keyword-plan-month-1.md`
+- Batch 1 presentation script: `docs/website/cpp-batch-1-implementation-presentation-script.md`
+- Remote preview branch found at first governance check: `origin/copilot/scaffold-nextjs-15-project`
+
+## Mandatory agent workflow
+
+1. Read `AGENTS.md`.
+2. Read GitHub Issue #2, the agents board. Review Issue #1 only as the repository's first pull request when relevant.
+3. Check `git status`, local branches and remote branches.
+4. Check the latest commits and review files related to the requested change.
+5. Add a work-start entry to the log in this file and to Issue #2.
+6. Work on a named branch for changes beyond a small documentation correction.
+7. Keep each batch narrow. Record the file list and purpose before editing.
+8. Run targeted validation after editing.
+9. Review the diff, changed routes, links, metadata and deployment impact.
+10. Add a work-finished entry to this file and Issue #2.
+11. Commit with a specific message. Push the branch. Merge into `main` only when authorised by the task owner.
+12. Update Issue #2 with the commit, preview branch and test evidence.
+
+## Change control
+
+- Keep Cloudflare Pages as the single HTML origin.
+- Use `capeplasterandpools.co.za` in canonical URLs, sitemap entries, Open Graph URLs and schema.
+- Keep public HTML crawler-readable without client-side rendering.
+- Give each indexable page one clear search intent, one H1, unique metadata and useful internal links.
+- Use real approved business facts. Mark unknown values for confirmation.
+- Keep secrets outside public files. Use Cloudflare secrets for HubSpot credentials.
+- Avoid thin suburb pages. Add local pages only with unique service evidence.
+- Preserve the locked CPP colour palette and logo assets unless a task owner approves a change.
+- Review `policy/ai_precommit_guardrail.yaml` before infrastructure or shared partial changes.
+
+## Language protocol
+
+Apply the supplied Caramel Digital Studio language protocol to all copy, comments, documentation, issue updates and presentation scripts.
+
+- Use UK English spelling and punctuation.
+- Use plain, active, impersonal voice.
+- Keep each sentence clear, concrete and useful.
+- Name the actual page, service, file, route, date, dependency or action.
+- Use commas, colons and semicolons where grammar requires them.
+- Exclude long em dashes. Use full stops, commas, colons, semicolons or parentheses.
+- Exclude stock AI language, inflated claims, vague promises, filler openings and slogan fragments.
+- Exclude the three-letter negative term formed from the letters n, o and t from client-facing studio copy.
+- Avoid personal pronouns unless the task owner explicitly requests personal voice.
+- Prefer subject-led sentences such as: `The service page contains a local business schema block.`
+- Apply a final editing pass for claims, clarity, word filters and sentence rhythm.
+
+## Work log format
+
+Append every agent action to the log. Include the date, agent or task name, branch, action, files, result and next action. Keep entries factual and brief.
+
+## Work log
+
+### 2026-11-28, repository governance setup
+
+- Agent or task: Manus, CPP website upgrade
+- Branch: `main`
+- Action: Inspected repository state, confirmed no `AGENTS.md`, confirmed no GitHub issues, confirmed Batch 1 commit and remote preview branch.
+- Files: repository inspection only
+- Result: Governance file required. Issue #1 required. Batch 1 remains pushed on `main`.
+- Next action: Create the agents board and draft Batch 2 content on a named branch.
+
+### 2026-11-28, agents board and Batch 2 start
+
+- Agent or task: Manus, CPP website upgrade
+- Branch: `batch-2-seo-content`
+- Action: Created `AGENTS.md`, confirmed Issue #1 is the first pull request, created agents board Issue #2, initialised the reusable `cpp-site-batch-governance` skill, and drafted Batch 2 SEO content and deployment documentation.
+- Files: `AGENTS.md`, four files under `blog/`, `docs/seo/cpp-batch-2-keyword-clusters.md`, `docs/operations/cpp-hubspot-cloudflare-deployment-v1.md`
+- Result: Batch 2 draft content exists locally. Static checks remain pending. Live Cloudflare and HubSpot checks remain account-dependent.
+- Next action: Review the Batch 1 presentation script, run content and source checks, commit and push the branch, then update Issue #2.
+
+### 2026-11-28, Batch 2 review and validation
+
+- Agent or task: Manus, CPP website upgrade
+- Branch: `batch-2-seo-content`
+- Action: Replaced the reusable skill template, reviewed the four blog drafts, added the Batch 1 implementation review, corrected the deployment checklist, and ran the repository checks.
+- Files: `/home/ubuntu/skills/cpp-site-batch-governance/SKILL.md`, `docs/website/cpp-batch-1-implementation-presentation-script.md`, `docs/operations/cpp-hubspot-cloudflare-deployment-v1.md`, Batch 2 Markdown files
+- Result: Skill validator passed. Markdown language and local-link checks passed. HTML metadata, H1, local-link, sitemap XML and HubSpot JavaScript checks passed.
+- Next action: Commit and push the branch, then update Issue #2 with the commit and pending account work.
