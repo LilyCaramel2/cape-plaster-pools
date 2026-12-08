@@ -44,10 +44,18 @@ seo_validation:
   volume: "SE Ranking value"
   difficulty: "SE Ranking value"
   serp_notes: "Short SERP evidence summary"
+source_refs:
+  - "Repository path, approved source URL or evidence identifier"
+workflow:
+  seo_stage: "approved"
+  local_evidence_stage: "approved"
+  content_stage: "approved"
+  editorial_stage: "approved"
+handoff_status: "ready_for_website_build"
 content_approval: "approved"
 ```
 
-The content agent may supply the same fields in Markdown when the values remain clearly labelled. The `copy_status`, `content_approval`, local evidence and SEO validation fields must be present before implementation.
+The content agent may supply the same fields in Markdown when the values remain clearly labelled. The `copy_status`, `content_approval`, local evidence, source references, workflow stages and SEO validation fields must be present before implementation. The stage labels remain provider-neutral so the external four-agent skill can map its own agent names to the same handoff contract.
 
 ## Batch 4 route structure
 

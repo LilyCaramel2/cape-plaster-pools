@@ -21,6 +21,10 @@ Create a named branch for multi-file work. Define the route list and file list b
 
 Use static HTML with meaningful body content in the initial response. Give each indexable route a unique title, meta description, canonical URL, Open Graph fields, Twitter card, one H1, useful H2 sections, internal links, descriptive image alt text and appropriate JSON-LD. Keep one search intent per URL. Avoid thin suburb pages.
 
+## Language and copy boundary
+
+Apply the supplied Caramel Digital Studio language protocol to repository documentation and technical copy: use UK English, plain active impersonal sentences, concrete claims, correct punctuation and no em dashes. SEO and content agents own public article tone, local interpretation and brand voice.
+
 ## Technical handover contract
 
 Accept these fields from SEO and content agents before route implementation:
@@ -46,13 +50,15 @@ Return these fields after implementation:
 
 Run HTML metadata and link checks, sitemap XML validation, JavaScript syntax checks, JSON-LD validation, restricted-term and em-dash scans, and `git diff --check`. Review the full diff and staged file list. Commit with a specific message, push the branch, and update `AGENTS.md` and Issue #2.
 
+When Batch 4 handover files are in scope, run `python3 scripts/validate_cpp_content_handover.py`. Treat a failed cluster, schema, origin, sitemap or destination check as a release blocker.
+
 ## Cloudflare and domain controls
 
 Treat Cloudflare Pages as the sole HTML origin. Verify the Pages project, production branch, build output, custom domain and DNS records before claiming publication. A GitHub deployment created by another provider leaves Cloudflare publication unverified. A missing DNS answer blocks live HTTP validation. Record the exact domain, Pages project hostname, DNS record type, provider, environment, URL, commit, status and timestamp.
 
 ## HubSpot security
 
-Keep HubSpot credentials in Cloudflare Pages secrets. Use a Pages Function for private API calls. Validate origin, request size, fields, email and approved service values. Never place a private token in HTML, browser JavaScript, Markdown or logs.
+Keep HubSpot credentials in Cloudflare Pages secrets. Use a Pages Function for private API calls. Validate origin, request size, fields, email and approved service values. Create or update the contact, create the deal, associate records and return safe public responses. Never place a private token in HTML, browser JavaScript, Markdown or logs.
 
 ## Reusable work log
 
