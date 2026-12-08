@@ -61,6 +61,13 @@ Apply the supplied Caramel Digital Studio language protocol to all copy, comment
 - Prefer subject-led sentences such as: `The service page contains a local business schema block.`
 - Apply a final editing pass for claims, clarity, word filters and sentence rhythm.
 
+## Agent role boundary
+
+- The website-build agent owns repository structure, static HTML routes, metadata implementation, internal links, sitemap updates, validation and deployment evidence.
+- SEO agents own keyword research, SERP analysis and search prioritisation.
+- Content agents own article copy, tone, local climate interpretation, brand voice and editorial approval.
+- The website-build agent supplies technical briefs and acceptance criteria, then implements approved copy. Public article prose remains with the content agents.
+
 ## Work log format
 
 Append every agent action to the log. Include the date, agent or task name, branch, action, files, result and next action. Keep entries factual and brief.
@@ -111,3 +118,12 @@ Append every agent action to the log. Include the date, agent or task name, bran
 - Files: `docs/website/cpp-blog-static-template.html`, `blog/pool-leak-assessment-cape-town/index.html`, `sitemap.xml`
 - Result: HTML metadata, one-H1, local-link, asset, JSON-LD, sitemap XML, JavaScript syntax and writing-audit checks passed. The route uses the existing CPP partials, stylesheet, Tailwind CDN, canonical metadata, social metadata, BlogPosting JSON-LD, internal service links and a WhatsApp enquiry CTA.
 - Next action: Commit and push the publication batch, then deploy through Cloudflare Pages when project access is available.
+
+### 2026-12-08, Batch 3 deployment audit and Batch 4 technical briefs
+
+- Agent or task: Manus, CPP website-build agent
+- Branch: `batch-3-audit-local-plan`
+- Action: Checked Issue #2, repository branches, deployment `8372411474`, the intended production route, sitemap and robots URL, and the successful provider target. Created the SEO audit and Batch 4 local technical briefs. Recorded the website-build, SEO and content ownership boundary.
+- Files: `docs/reports/cpp-pool-leak-page-seo-audit.md`, `docs/seo/cpp-batch-4-local-keyword-clusters.md`, `docs/seo/cpp-batch-4-local-blog-briefs.md`, `AGENTS.md`
+- Result: GitHub reported a successful Production status created by `vercel[bot]` with a Vercel preview target. The intended custom domain failed DNS resolution from the audit environment, and the live fetch channel returned no extractable content for the custom domain. Cloudflare publication and canonical-domain indexing readiness remain unverified.
+- Next action: Confirm Cloudflare Pages project and DNS ownership, then re-run raw HTTP checks. Receive approved SEO and content-agent copy before creating any further public article route.
