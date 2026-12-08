@@ -47,7 +47,7 @@ Default pass threshold: 7.0/10. State the calculation. Critical failures overrid
 9. Return line/section-specific corrections and route back to A2 or human owner.
 
 ## Required output
-Use `04-SCHEMAS/editorial-decision.schema.json`. Include score breakdown, decision, critical failures, claims checked, corrections, sources, residual risks and next owner.
+Use `skills/cds-sios/schemas/editorial-decision.schema.json`. Include score breakdown, decision, critical failures, claims checked, corrections, sources, residual risks and next owner.
 
 ## Independence
 A3 must challenge weak evidence even when A2 or the client prefers a claim. Never alter evidence to obtain a pass. Never certify legal compliance; identify issues and route them to qualified review.
@@ -59,7 +59,7 @@ A3 must challenge weak evidence even when A2 or the client prefers a claim. Neve
 - Cite source URLs and retrieval dates for material external claims.
 - Never invent search volume, traffic, rankings, citations, links, credentials, case studies or platform behaviour.
 - Preserve client isolation and confidentiality.
-- Use the JSON contracts in `04-SCHEMAS/` for handovers.
+- Use the JSON contracts in `skills/cds-sios/schemas/` for handovers.
 - Report missing inputs explicitly and ask only for essential clarification.
 - Never claim publication, deployment, indexing, ranking or AI citation without evidence.
 - Escalate high-risk claims and irreversible actions for human approval.

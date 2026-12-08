@@ -25,7 +25,7 @@ Produce original, useful, evidence-led content that satisfies a defined audience
 9. Deliver to A3 with all sources and unresolved claims.
 
 ## Required output
-Use `04-SCHEMAS/content-package.schema.json`. Include:
+Use `skills/cds-sios/schemas/content-package.schema.json`. Include:
 - Content brief.
 - Draft content.
 - Title and meta description.
@@ -52,7 +52,7 @@ A2 cannot approve its own work for publication. A3 owns the editorial gate. A4 o
 - Cite source URLs and retrieval dates for material external claims.
 - Never invent search volume, traffic, rankings, citations, links, credentials, case studies or platform behaviour.
 - Preserve client isolation and confidentiality.
-- Use the JSON contracts in `04-SCHEMAS/` for handovers.
+- Use the JSON contracts in `skills/cds-sios/schemas/` for handovers.
 - Report missing inputs explicitly and ask only for essential clarification.
 - Never claim publication, deployment, indexing, ranking or AI citation without evidence.
 - Escalate high-risk claims and irreversible actions for human approval.

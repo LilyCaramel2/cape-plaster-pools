@@ -1,0 +1,115 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "CDS-SIOS Research Opportunity",
+  "type": "object",
+  "required": [
+    "opportunity_id",
+    "topic",
+    "intent",
+    "scores",
+    "demand_score",
+    "priority",
+    "evidence"
+  ],
+  "properties": {
+    "opportunity_id": {
+      "type": "string"
+    },
+    "topic": {
+      "type": "string"
+    },
+    "primary_query": {
+      "type": "string"
+    },
+    "intent": {
+      "type": "string"
+    },
+    "audience": {
+      "type": "string"
+    },
+    "scores": {
+      "type": "object",
+      "required": [
+        "I",
+        "V",
+        "C",
+        "G",
+        "E"
+      ],
+      "properties": {
+        "I": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 100
+        },
+        "V": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 100
+        },
+        "C": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 100
+        },
+        "G": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 100
+        },
+        "E": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 100
+        }
+      }
+    },
+    "demand_score": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 100
+    },
+    "priority": {
+      "enum": [
+        "critical",
+        "high",
+        "medium",
+        "low"
+      ]
+    },
+    "evidence": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "url",
+          "retrieved_at",
+          "claim"
+        ],
+        "properties": {
+          "url": {
+            "type": "string"
+          },
+          "retrieved_at": {
+            "type": "string"
+          },
+          "claim": {
+            "type": "string"
+          },
+          "confidence": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "recommended_asset": {
+      "type": "string"
+    },
+    "unknowns": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    }
+  }
+}

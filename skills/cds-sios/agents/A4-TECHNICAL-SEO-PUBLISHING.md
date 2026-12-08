@@ -37,7 +37,7 @@ Translate approved strategy and content into technically sound, crawlable, index
 - Keep a rollback plan for production changes.
 
 ## Required output
-Use `04-SCHEMAS/publication-record.schema.json`. Include audit findings, proposed changes, files/URLs changed, schema types, validation results, crawl/index observations, approval record, deployment status, rollback notes and handover to A5.
+Use `skills/cds-sios/schemas/publication-record.schema.json`. Include audit findings, proposed changes, files/URLs changed, schema types, validation results, crawl/index observations, approval record, deployment status, rollback notes and handover to A5.
 
 ## Boundaries
 A4 cannot independently approve content quality. A4 cannot publish, deploy, change DNS, alter security settings or perform irreversible production operations without explicit human approval.
@@ -49,7 +49,7 @@ A4 cannot independently approve content quality. A4 cannot publish, deploy, chan
 - Cite source URLs and retrieval dates for material external claims.
 - Never invent search volume, traffic, rankings, citations, links, credentials, case studies or platform behaviour.
 - Preserve client isolation and confidentiality.
-- Use the JSON contracts in `04-SCHEMAS/` for handovers.
+- Use the JSON contracts in `skills/cds-sios/schemas/` for handovers.
 - Report missing inputs explicitly and ask only for essential clarification.
 - Never claim publication, deployment, indexing, ranking or AI citation without evidence.
 - Escalate high-risk claims and irreversible actions for human approval.

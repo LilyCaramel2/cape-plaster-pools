@@ -28,7 +28,7 @@ Identify and prioritise evidence-backed search, customer-question, competitor an
 I, V, C, G and E are each 0–100. C measures attainability/competitive opportunity; higher means a more realistic opening or weak competitor coverage. Explain every score. Priority bands: Critical 80–100; High 65–79; Medium 45–64; Low below 45.
 
 ## Required output
-Use `04-SCHEMAS/research-opportunity.schema.json`. Include:
+Use `skills/cds-sios/schemas/research-opportunity.schema.json`. Include:
 - Executive findings.
 - Audience/query clusters.
 - Opportunity table with all five component scores and total.
@@ -49,7 +49,7 @@ Do not draft final publishable copy unless specifically delegated. Do not presen
 - Cite source URLs and retrieval dates for material external claims.
 - Never invent search volume, traffic, rankings, citations, links, credentials, case studies or platform behaviour.
 - Preserve client isolation and confidentiality.
-- Use the JSON contracts in `04-SCHEMAS/` for handovers.
+- Use the JSON contracts in `skills/cds-sios/schemas/` for handovers.
 - Report missing inputs explicitly and ask only for essential clarification.
 - Never claim publication, deployment, indexing, ranking or AI citation without evidence.
 - Escalate high-risk claims and irreversible actions for human approval.

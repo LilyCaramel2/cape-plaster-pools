@@ -43,9 +43,10 @@ A5 is downstream measurement and is not required before the first content handov
 ## Handover files
 
 - A1-A4 role definitions: `skills/cds-sios/agents/`
-- Machine-readable handover schemas: `skills/cds-sios/schemas/`
+- Machine-readable handover schemas: `skills/cds-sios/schemas/` including `research-opportunity.schema.json`, `content-package.schema.json`, `editorial-decision.schema.json` and `publication-record.schema.json`.
 - CPP article handover contract: `docs/seo/cpp-batch-4-content-agent-handover.md`
 - CPP validator: `scripts/validate_cpp_content_handover.py`
+- CDS-SIOS bundle validator: `scripts/validate_cds_sios_bundle.py`
 - Technical publishing governance: `skills/cpp-site-batch-governance/SKILL.md`
 
 The repository is the durable handoff. The next instance should read these committed files rather than unpacking the original operating-system ZIP again.

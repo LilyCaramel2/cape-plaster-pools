@@ -74,10 +74,11 @@ Apply the supplied Caramel Digital Studio language protocol to all copy, comment
 
 - `skills/cds-sios/SKILL.md`: repository bridge for the A1-to-A4 SEO and publishing workflow. The next SEO instance reads this file instead of unpacking the operating-system pack again.
 - `skills/cds-sios/agents/`: committed A1, A2, A3 and A4 role definitions.
-- `skills/cds-sios/schemas/`: committed content-package, editorial-decision and publication-record schemas.
+- `skills/cds-sios/schemas/`: committed research-opportunity, content-package, editorial-decision and publication-record schemas.
 - `skills/cpp-site-batch-governance/SKILL.md`: CPP repository, Cloudflare, HubSpot and technical release controls.
 - `docs/seo/cpp-batch-4-content-agent-handover.md`: CPP-specific per-route A3-to-A4 contract.
 - `scripts/validate_cpp_content_handover.py`: repeatable contract, route, origin and sitemap validator.
+- `scripts/validate_cds_sios_bundle.py`: repeatable bridge, role-file and schema-bundle validator.
 
 The next SEO instance should read `AGENTS.md`, `skills/cds-sios/SKILL.md`, the relevant A1-A3 role files, the Batch 4 handover contract and the schemas before dividing work into sub-agents.
 
@@ -194,3 +195,21 @@ Append every agent action to the log. Include the date, agent or task name, bran
 - Files: `skills/cds-sios/SKILL.md`, `skills/cds-sios/agents/`, `skills/cds-sios/schemas/`, `AGENTS.md`
 - Result: The next SEO instance can clone the repository and read the committed workflow without unpacking the original ZIP. The bridge preserves A1 -> A2 -> A3 -> A4 routing and directs A4 to the CPP validator and handover contract.
 - Next action: Validate both repository skills and the Batch 4 contract, commit and push the bridge batch, then update Issue #2.
+
+### 2026-12-08, CDS-SIOS readiness probe correction
+
+- Agent or task: Manus, CPP website-build agent
+- Branch: `batch-3-audit-local-plan`
+- Action: Ran four read-only A1, A2, A3 and A4 initialisation probes against the committed bridge skill. Added the missing A1 research-opportunity schema and changed imported role references to repository-local schema paths.
+- Files: `skills/cds-sios/SKILL.md`, `skills/cds-sios/agents/`, `skills/cds-sios/schemas/research-opportunity.schema.json`, `AGENTS.md`
+- Result: A1 failed only because its referenced research schema was absent; A3 and A4 passed. A2 correctly identified that validated SE Ranking/SERP output and approved local evidence are work inputs, not missing skill files.
+- Next action: Re-run all four read-only probes and the full repository validation, then commit and update Issue #2.
+
+### 2026-12-08, CDS-SIOS readiness re-test
+
+- Agent or task: Manus, CPP website-build agent
+- Branch: `batch-3-audit-local-plan`
+- Action: Re-ran the four read-only A1, A2, A3 and A4 initialisation probes after adding the A1 research schema. Added a repeatable bundle validator.
+- Files: `scripts/validate_cds_sios_bundle.py`, `skills/cds-sios/SKILL.md`, `AGENTS.md`
+- Result: A1, A2, A3 and A4 all returned PASS. Pending campaign inputs remain explicit: client brief, A1 research evidence, local evidence, A2 content, A3 decision, human publication approval and Cloudflare deployment evidence.
+- Next action: Run the bundle validator and full repository checks, commit and push the schema and readiness correction, then update Issue #2.
