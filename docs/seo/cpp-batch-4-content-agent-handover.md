@@ -6,9 +6,48 @@
 
 ## Handover package
 
-The SEO and content agents should return one package per proposed article. The package must contain the approved route, primary keyword, supporting terms, search intent, title, meta description, article headings, final copy, local evidence, approved claims, image files or image requirements, alt text, destination service route and related-link targets.
+The SEO and content agents should return one package per proposed article. One package must cover one route and one search intent. The package must contain the approved route, primary keyword, supporting terms, search intent, title, meta description, article headings, final copy, local evidence, approved claims, image files or image requirements, alt text, destination service route and related-link targets.
 
 The website-build agent will use the package as implementation input. Article prose, local information and approved wording remain with the content agents.
+
+## Exact return format
+
+Return each article package using this structure:
+
+```yaml
+route: "/blog/example-slug/"
+primary_keyword: "approved keyword"
+supporting_terms:
+  - "supporting term"
+search_intent: "high-intent service investigation"
+title: "Approved page title"
+meta_description: "Approved description under 160 characters"
+destination_service: "/services/example/"
+related_routes:
+  - "/blog/pool-leak-assessment-cape-town/"
+approved_areas:
+  - "Verified area"
+local_evidence:
+  - "Source file, project record or owner-approved observation"
+approved_claims:
+  - "Claim with source or owner approval"
+headings:
+  - "Approved H2"
+  - "Approved H2"
+copy_status: "approved"
+article_copy: "Final content supplied by the content agent"
+images:
+  - file: "assets/example.webp"
+    alt: "Approved descriptive alt text"
+    source: "Repository asset or approved delivery asset"
+seo_validation:
+  volume: "SE Ranking value"
+  difficulty: "SE Ranking value"
+  serp_notes: "Short SERP evidence summary"
+content_approval: "approved"
+```
+
+The content agent may supply the same fields in Markdown when the values remain clearly labelled. The `copy_status`, `content_approval`, local evidence and SEO validation fields must be present before implementation.
 
 ## Batch 4 route structure
 

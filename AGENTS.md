@@ -136,3 +136,12 @@ Append every agent action to the log. Include the date, agent or task name, bran
 - Files: `docs/operations/cpp-cloudflare-domain-migration.md`, `docs/seo/cpp-batch-4-content-agent-handover.md`, `docs/seo/cpp-batch-4-local-keyword-clusters.md`, `skills/cpp-site-batch-governance/SKILL.md`, `AGENTS.md`
 - Result: No Wrangler or Cloudflare project configuration exists in the repository. Recent GitHub deployments were created by `vercel[bot]`. Public DNS returned no A, CNAME or NS answers for the old `.co.za` host or proposed `.homes` host. Skill validation, static route checks, sitemap XML parsing, JavaScript syntax and whitespace checks passed.
 - Next action: Register and confirm the replacement domain, connect the confirmed Cloudflare Pages project, configure DNS, then update canonical and sitemap URLs in a separate controlled batch. Await the SEO and content-agent handover package before implementing routes.
+
+### 2026-12-08, handover contract and Cloudflare brief review
+
+- Agent or task: Manus, CPP website-build agent
+- Branch: `batch-3-audit-local-plan`
+- Action: Reviewed the Batch 4 keyword clusters against the content-agent contract, added an exact per-article YAML return structure, and replaced the manual Cloudflare tutorial with a concise Cloudflare-agent request and response contract.
+- Files: `docs/seo/cpp-batch-4-content-agent-handover.md`, `docs/operations/cpp-cloudflare-domain-migration.md`, `AGENTS.md`
+- Result: The handover now separates SEO fields, content approval, local evidence, article copy and website-build acceptance criteria. The Cloudflare brief requests repository connection, domain attachment, canonical-host control, Vercel integration cleanup, deployment and live response evidence from the Cloudflare agent.
+- Next action: Commit the review batch. Await the registered replacement domain and the Cloudflare agent response before changing canonical URLs or running live validation.

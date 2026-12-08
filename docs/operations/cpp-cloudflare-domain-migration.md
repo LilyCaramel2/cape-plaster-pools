@@ -1,65 +1,50 @@
-# CPP Cloudflare Pages and replacement-domain verification
+# CPP Cloudflare Pages agent brief
 
-**Purpose:** Provide the exact release sequence for a replacement domain after registration.  
-**Current repository origin:** `https://www.capeplasterandpools.co.za/`  
+**Task:** Connect `LilyCaramel2/cape-plaster-pools` to the confirmed Cloudflare Pages project, attach the replacement domain and verify the production HTML origin.
+
+**Current repository:** Static HTML at the repository root, with a Cloudflare Pages Function at `functions/api/lead.js`.
+**Current canonical origin:** `https://www.capeplasterandpools.co.za/`
 **Proposed replacement:** `capeplasterandpools.homes`, pending registration and owner confirmation.
 
-## Current evidence
+## Agent request
 
-The repository contains static HTML, a Cloudflare Pages Function and canonical URLs for `capeplasterandpools.co.za`. The repository contains no Wrangler configuration or Cloudflare project identifier. GitHub deployment records show Vercel deployments created by `vercel[bot]`, including the Batch 3 Production deployment. The GitHub integration token cannot inspect repository webhooks. Cloudflare project settings and DNS ownership remain account-level evidence.
+Ask the Cloudflare agent to perform the following operation:
 
-Public DNS checks on 8 December 2026 returned no A, CNAME or NS answer for the old `.co.za` host, its `www` host, the proposed `.homes` host or its `www` host. HTTP validation therefore remains blocked until registration and DNS configuration exist.
+> Connect GitHub repository `LilyCaramel2/cape-plaster-pools` to the intended Cloudflare Pages project. Use `main` for production and the repository root as the static output. Attach the confirmed replacement domain and establish one canonical HTTPS host. Preserve the route paths and Pages Function at `/api/lead`. Keep HubSpot credentials in encrypted Pages secrets. Pause or remove the unintended Vercel production integration. Deploy the reviewed `main` commit and return the Pages project name, `pages.dev` hostname, custom-domain status, DNS status, production deployment ID, deployed commit and response URLs.
 
-## Cloudflare Pages setup
+## Required response from the Cloudflare agent
 
-1. Register the replacement domain and confirm the exact spelling with the owner.
-2. Confirm the Cloudflare account and Pages project that must serve the repository.
-3. Connect `LilyCaramel2/cape-plaster-pools` to the Cloudflare Pages project.
-4. Set the production branch to `main`.
-5. Set the static output directory to the repository root. Keep the build command empty unless the project owner approves a build step.
-6. Add the custom domain in Pages. Record the Pages hostname shown by Cloudflare, such as `project.pages.dev`.
-7. Choose one DNS route: delegate the domain nameservers to Cloudflare, or add the Cloudflare-required CNAME record for the chosen host. Follow the exact target shown in the Pages dashboard.
-8. Keep the HTML origin singular. Pause or remove unintended Vercel production integration before claiming a Cloudflare release.
-9. Add `SITE_ORIGIN` and HubSpot secrets in the Cloudflare Pages environment. Keep tokens encrypted.
-10. Deploy `main`, record the commit and wait for a successful Cloudflare Production status.
+The Cloudflare agent should return these fields:
 
-## Domain content update gate
+- Cloudflare Pages project name
+- Pages hostname
+- confirmed custom domain
+- canonical host policy for apex and `www`
+- DNS status and record or nameserver result
+- production branch
+- output directory
+- production deployment ID
+- deployed Git commit
+- `/`, blog route, `/robots.txt` and `/sitemap.xml` response status
+- remaining account dependency
 
-The website-build agent will keep the old canonical URLs until the owner confirms that the replacement domain is registered, connected to Cloudflare Pages and ready for publication. After confirmation, update canonical URLs, Open Graph URLs, schema URLs, sitemap entries, `robots.txt`, `SITE_ORIGIN`, structured-data URLs and any absolute internal references in one controlled batch. Preserve the same route paths.
+## Website-build verification after the agent response
 
-## Live validation commands
+The website-build agent will run the live checks after the domain resolves:
 
-Run these commands after DNS propagation and Cloudflare deployment:
+- Follow redirects and confirm one HTTPS canonical host.
+- Confirm the published blog route returns `200` with article text in raw HTML.
+- Request an unknown route and confirm the approved missing-route status.
+- Confirm canonical, `og:url`, schema URLs and sitemap URLs use the confirmed domain.
+- Confirm `robots.txt` names the confirmed sitemap and allows intended public pages.
+- Parse `sitemap.xml` and confirm absolute URLs use the confirmed domain.
+- Confirm the deployed commit matches the reviewed `main` commit.
+- Record the provider, environment, URL, commit, status and timestamp in Issue #2.
 
-```bash
-DOMAIN="capeplasterandpools.homes"
-BLOG="https://${DOMAIN}/blog/pool-leak-assessment-cape-town/"
+## Repository change gate
 
-curl -sS -I -L "https://${DOMAIN}/"
-curl -sS -I -L "${BLOG}"
-curl -sS -I -L "https://${DOMAIN}/sitemap.xml"
-curl -sS -I -L "https://${DOMAIN}/robots.txt"
-curl -sS -L "${BLOG}" -o /tmp/cpp-blog.html
-curl -sS -L "https://${DOMAIN}/sitemap.xml" -o /tmp/cpp-sitemap.xml
-curl -sS -L "https://${DOMAIN}/robots.txt" -o /tmp/cpp-robots.txt
-```
+Keep the old canonical URLs until the owner confirms the exact registered replacement domain. After confirmation, update canonical URLs, Open Graph URLs, schema URLs, sitemap entries, `robots.txt`, `SITE_ORIGIN` and absolute references in one controlled website-build batch. Preserve the existing route paths.
 
-Check the following results:
+## Current evidence and blocker
 
-- HTTPS resolves for the apex and chosen `www` policy.
-- The blog route returns `200` with article text in raw HTML.
-- An unknown route returns a real `404` or the approved static miss response.
-- Redirects lead to one canonical host and HTTPS scheme.
-- The canonical tag, `og:url`, schema URL and sitemap URL use the confirmed domain.
-- `robots.txt` permits public pages and names the confirmed sitemap.
-- `sitemap.xml` parses as XML and contains the confirmed absolute route URLs.
-- Cloudflare response headers identify the expected Pages delivery path.
-- The deployed commit matches the reviewed `main` commit.
-
-## Release record for Issue #2
-
-Record the domain, Cloudflare Pages project, Pages hostname, DNS record or nameserver change, production commit, deployment ID, deployment status, validation timestamp and any remaining HubSpot dependency. Keep screenshots or dashboard exports with the project evidence when available.
-
-## Current blocker
-
-Domain registration, Cloudflare project access, Pages hostname and DNS control are unavailable in the current session. No DNS repair claim can be made before those account-level inputs exist.
+The repository contains no Wrangler configuration or Cloudflare project identifier. GitHub deployment records show Vercel deployments created by `vercel[bot]`. Public DNS checks on 8 December 2026 returned no A, CNAME or NS answer for the old `.co.za` host or proposed `.homes` host. The Cloudflare agent requires the registered domain and project access before DNS or live HTTP verification can succeed.
