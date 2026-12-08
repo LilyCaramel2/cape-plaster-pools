@@ -70,6 +70,17 @@ Apply the supplied Caramel Digital Studio language protocol to all copy, comment
 - CDS-SIOS routing: A1 Research Intelligence -> A2 SEO/GEO Content -> A3 Editorial Authority & Compliance -> A4 Technical SEO & Publishing. A5 handles later search and AI-visibility measurement.
 - A4 accepts production content only after an A3 PASS decision and explicit human publication approval. A4 returns an auditable publication record.
 
+## Committed skill registry
+
+- `skills/cds-sios/SKILL.md`: repository bridge for the A1-to-A4 SEO and publishing workflow. The next SEO instance reads this file instead of unpacking the operating-system pack again.
+- `skills/cds-sios/agents/`: committed A1, A2, A3 and A4 role definitions.
+- `skills/cds-sios/schemas/`: committed content-package, editorial-decision and publication-record schemas.
+- `skills/cpp-site-batch-governance/SKILL.md`: CPP repository, Cloudflare, HubSpot and technical release controls.
+- `docs/seo/cpp-batch-4-content-agent-handover.md`: CPP-specific per-route A3-to-A4 contract.
+- `scripts/validate_cpp_content_handover.py`: repeatable contract, route, origin and sitemap validator.
+
+The next SEO instance should read `AGENTS.md`, `skills/cds-sios/SKILL.md`, the relevant A1-A3 role files, the Batch 4 handover contract and the schemas before dividing work into sub-agents.
+
 ## Work log format
 
 Append every agent action to the log. Include the date, agent or task name, branch, action, files, result and next action. Keep entries factual and brief.
@@ -174,3 +185,12 @@ Append every agent action to the log. Include the date, agent or task name, bran
 - Files: `skills/cpp-site-batch-governance/SKILL.md`, `docs/seo/cpp-batch-4-content-agent-handover.md`, `scripts/validate_cpp_content_handover.py`, `AGENTS.md`
 - Result: The repository contract now requires canonical handover identity, A1/A2 upstream outputs, an A3 PASS decision, human publication approval for production and an A4 publication record. The uploaded pack remains the external source system; only the CPP-specific controls are copied into the repository.
 - Next action: Run the updated validator, commit and push the alignment batch, then keep Issue #2 current.
+
+### 2026-12-08, committed CDS-SIOS bridge skill
+
+- Agent or task: Manus, CPP website-build agent
+- Branch: `batch-3-audit-local-plan`
+- Action: Added a repository-native CDS-SIOS bridge skill, copied the A1-A4 role definitions and content, editorial and publication schemas from the uploaded operating-system pack, and registered the paths in `AGENTS.md`.
+- Files: `skills/cds-sios/SKILL.md`, `skills/cds-sios/agents/`, `skills/cds-sios/schemas/`, `AGENTS.md`
+- Result: The next SEO instance can clone the repository and read the committed workflow without unpacking the original ZIP. The bridge preserves A1 -> A2 -> A3 -> A4 routing and directs A4 to the CPP validator and handover contract.
+- Next action: Validate both repository skills and the Batch 4 contract, commit and push the bridge batch, then update Issue #2.

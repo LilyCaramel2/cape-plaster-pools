@@ -1,0 +1,88 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "CDS-SIOS Content Package",
+  "type": "object",
+  "required": [
+    "content_id",
+    "client_id",
+    "objective",
+    "intent",
+    "draft",
+    "sources",
+    "claims_to_confirm",
+    "next_agent"
+  ],
+  "properties": {
+    "content_id": {
+      "type": "string"
+    },
+    "client_id": {
+      "type": "string"
+    },
+    "objective": {
+      "type": "string"
+    },
+    "primary_query": {
+      "type": "string"
+    },
+    "intent": {
+      "type": "string"
+    },
+    "url_slug": {
+      "type": "string"
+    },
+    "title": {
+      "type": "string"
+    },
+    "meta_description": {
+      "type": "string"
+    },
+    "brief": {
+      "type": "string"
+    },
+    "draft": {
+      "type": "string"
+    },
+    "sources": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "url": {
+            "type": "string"
+          },
+          "publisher": {
+            "type": "string"
+          },
+          "retrieved_at": {
+            "type": "string"
+          },
+          "supports": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "claims_to_confirm": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "internal_links": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "schema_candidates": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "next_agent": {
+      "const": "A3"
+    }
+  }
+}

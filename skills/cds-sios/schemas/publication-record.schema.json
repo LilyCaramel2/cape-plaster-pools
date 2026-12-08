@@ -1,0 +1,77 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "CDS-SIOS Publication Record",
+  "type": "object",
+  "required": [
+    "publication_id",
+    "url",
+    "approval_status",
+    "implementation_status",
+    "tests",
+    "timestamp"
+  ],
+  "properties": {
+    "publication_id": {
+      "type": "string"
+    },
+    "url": {
+      "type": "string"
+    },
+    "approval_status": {
+      "enum": [
+        "pending",
+        "approved",
+        "rejected"
+      ]
+    },
+    "implementation_status": {
+      "enum": [
+        "planned",
+        "staged",
+        "published",
+        "rolled_back",
+        "blocked"
+      ]
+    },
+    "timestamp": {
+      "type": "string"
+    },
+    "changes": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "tests": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "test",
+          "result"
+        ],
+        "properties": {
+          "test": {
+            "type": "string"
+          },
+          "result": {
+            "enum": [
+              "pass",
+              "fail",
+              "not_run"
+            ]
+          },
+          "evidence": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "rollback": {
+      "type": "string"
+    },
+    "next_owner": {
+      "type": "string"
+    }
+  }
+}

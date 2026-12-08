@@ -1,0 +1,65 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "CDS-SIOS Editorial Decision",
+  "type": "object",
+  "required": [
+    "content_id",
+    "decision",
+    "category_scores",
+    "overall_score",
+    "critical_failures",
+    "corrections"
+  ],
+  "properties": {
+    "content_id": {
+      "type": "string"
+    },
+    "decision": {
+      "enum": [
+        "PASS",
+        "REVISE",
+        "REJECT"
+      ]
+    },
+    "category_scores": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "number",
+        "minimum": 0,
+        "maximum": 10
+      }
+    },
+    "overall_score": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 10
+    },
+    "critical_failures": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "corrections": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "claims_checked": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "residual_risks": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "next_owner": {
+      "type": "string"
+    }
+  }
+}
