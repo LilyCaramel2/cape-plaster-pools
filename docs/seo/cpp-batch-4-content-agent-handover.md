@@ -1,20 +1,30 @@
 # Batch 4 content-agent handover contract
 
-**Website-build owner:** Cape Plaster & Pools repository agent  
-**SEO owner:** Keyword validation, SERP evidence and search prioritisation  
-**Content owner:** Article research, copy, tone, local context, climate interpretation and editorial approval
+**A1 owner:** Research Intelligence, search demand, customer questions, competitors and opportunity prioritisation
+**A2 owner:** SEO/GEO Content, content brief, drafting and optimisation
+**A3 owner:** Editorial Authority & Compliance, evidence, accuracy, originality and PASS/REVISE/REJECT decision
+**A4 owner:** Technical SEO & Publishing, repository implementation, release QA and publication record
 
 ## Handover package
 
-The SEO and content agents should return one package per proposed article. One package must cover one route and one search intent. The package must contain the approved route, primary keyword, supporting terms, search intent, title, meta description, article headings, final copy, local evidence, approved claims, image files or image requirements, alt text, destination service route and related-link targets.
+The A1-to-A3 workflow should produce one approved package per proposed article. One package must cover one route and one search intent. A4 receives the package only after the A3 editorial decision is `PASS` and human publication approval exists for production release. The package must contain the approved route, primary keyword, supporting terms, search intent, title, meta description, article headings, final copy, local evidence, approved claims, image files or image requirements, alt text, destination service route and related-link targets.
 
-The website-build agent will use the package as implementation input. Article prose, local information and approved wording remain with the content agents.
+The A4 website-build agent uses the package as implementation input. Article prose, local information and approved wording remain with A2 and A3. A4 must not rewrite article copy while implementing the route.
 
 ## Exact return format
 
 Return each article package using this structure:
 
 ```yaml
+content_id: "CPP-B4-example"
+task_id: "CPP-B4-example"
+client_id: "cape-plaster-pools"
+project_id: "cpp-website"
+objective: "Support an approved service investigation and enquiry"
+sending_agent: "A3"
+receiving_agent: "A4"
+next_agent: "A4"
+handover_status: "APPROVED"
 route: "/blog/example-slug/"
 primary_keyword: "approved keyword"
 supporting_terms:
@@ -46,16 +56,19 @@ seo_validation:
   serp_notes: "Short SERP evidence summary"
 source_refs:
   - "Repository path, approved source URL or evidence identifier"
-workflow:
-  seo_stage: "approved"
-  local_evidence_stage: "approved"
-  content_stage: "approved"
-  editorial_stage: "approved"
-handoff_status: "ready_for_website_build"
+upstream_outputs:
+  a1_research: "Research opportunity path or identifier"
+  a2_content_package: "Content package path or identifier"
+a3_editorial_decision:
+  decision: "PASS"
+  overall_score: 8.0
+  critical_failures: []
+  corrections: []
+human_publication_approval: "pending_or_approved_owner_decision"
 content_approval: "approved"
 ```
 
-The content agent may supply the same fields in Markdown when the values remain clearly labelled. The `copy_status`, `content_approval`, local evidence, source references, workflow stages and SEO validation fields must be present before implementation. The stage labels remain provider-neutral so the external four-agent skill can map its own agent names to the same handoff contract.
+The package may be supplied in Markdown when values remain clearly labelled, but the machine-readable A1/A2/A3 records remain authoritative. The `copy_status`, `content_approval`, local evidence, source references, upstream outputs, A3 decision and SEO validation fields must be present before implementation. Production publication also requires explicit human approval. A4 returns a separate publication record after implementation.
 
 ## Batch 4 route structure
 

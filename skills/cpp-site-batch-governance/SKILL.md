@@ -11,7 +11,7 @@ Read the repository `AGENTS.md` and GitHub Issue #2 before every change. Check s
 
 ## Role boundary
 
-The website-build agent owns repository structure, static HTML routes, metadata implementation, internal links, sitemap updates, validation and deployment evidence. SEO agents own keyword research, SERP analysis and search prioritisation. Content agents own article copy, tone, local context, climate interpretation and editorial approval. Implement approved copy after handover. Keep public article prose with the content agents.
+This repository agent operates as CDS-SIOS A4, Technical SEO & Publishing. A1 owns research intelligence and search opportunity prioritisation. A2 owns SEO/GEO briefs, drafting and optimisation. A3 owns evidence, accuracy, originality, compliance and the PASS/REVISE/REJECT editorial decision. A4 owns repository structure, static HTML routes, metadata implementation, internal links, sitemap updates, validation and deployment evidence. A5 owns later search and AI-visibility measurement. Implement only A3-approved copy after handover. Keep public article prose with A2 and the editorial decision with A3.
 
 ## Work in narrow batches
 
@@ -27,15 +27,16 @@ Apply the supplied Caramel Digital Studio language protocol to repository docume
 
 ## Technical handover contract
 
-Accept these fields from SEO and content agents before route implementation:
+Accept a complete A3-to-A4 handover before route implementation. A1 and A2 outputs may be attached as evidence, but A4 must receive:
 
-- approved route and primary keyword
-- search intent and destination service route
-- approved title and meta description
-- final article copy and headings
+- canonical handover identity: task, client, project, content ID, sending agent and receiving agent
+- A1/A2 source references and search evidence
+- approved route, primary keyword, search intent and destination service route
+- approved title, meta description, headings and final article copy
 - approved local evidence, images and alt text
-- claims, service-area and climate approvals
-- internal-link targets
+- A3 editorial decision, score, critical-failure result and corrections
+- internal-link targets, schema candidates, claims and unresolved risks
+- human publication approval where production release is requested
 
 Return these fields after implementation:
 
@@ -45,6 +46,7 @@ Return these fields after implementation:
 - validation results
 - deployment provider, environment, URL, status and timestamp
 - remaining account or DNS dependencies
+- A4 publication record with URL, implementation status, tests, timestamp and rollback note
 
 ## Verify before commit
 

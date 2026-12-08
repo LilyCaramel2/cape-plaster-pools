@@ -13,7 +13,7 @@ The repository health check passed. Batch 4 remains a planning and handover batc
 The repeatable validator is `scripts/validate_cpp_content_handover.py`. The validator passed these checks:
 
 - Six Batch 4 keyword-cluster rows match six implementation briefs by route, primary keyword and destination service.
-- The content-agent YAML example contains all required fields: route, keyword data, intent, metadata, destination, related routes, approved areas, local evidence, claims, headings, copy status, article copy, images, SEO validation, source references, four workflow stages, handoff status and content approval.
+- The content-agent YAML example contains the confirmed A3-to-A4 fields: content identity, client, objective, sending and receiving agents, handover status, route and keyword data, intent, metadata, destination, related routes, approved areas, local evidence, claims, headings, copy status, article copy, images, SEO validation, source references, A1/A2 upstream outputs, A3 editorial decision and human publication approval.
 - Root canonical, Open Graph, Twitter, schema, sitemap and robots URLs use the current `.co.za` origin.
 - `robots.txt` contains the public allow rule and the matching sitemap URL.
 - `sitemap.xml` parses as XML, contains unique URLs and maps eight published URLs to existing repository files.
@@ -24,7 +24,7 @@ The repeatable validator is `scripts/validate_cpp_content_handover.py`. The vali
 - The Cloudflare Pages Function passes `node --check`.
 - The repository diff passes `git diff --check`.
 
-The validator does not claim that the external four-agent content skill has been executed. The neutral workflow fields map the expected responsibilities to SEO evidence, local evidence, content production and editorial approval; the external skill remains responsible for assigning concrete agent names and producing the evidence.
+The validator does not claim that the uploaded CDS-SIOS agents have executed a content task. The repository contract now maps A1 research, A2 SEO/GEO content, A3 editorial authority and A4 technical publishing. A5 search and AI-visibility measurement remains downstream of publication.
 
 ## Synchronisation finding
 

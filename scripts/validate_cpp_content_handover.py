@@ -59,12 +59,14 @@ def validate_handover_schema() -> None:
         fail(f"expected one YAML example block, found {len(blocks)}")
     block = blocks[0]
     required = {
-        "route", "primary_keyword", "supporting_terms", "search_intent", "title",
+        "content_id", "task_id", "client_id", "project_id", "objective", "sending_agent", "receiving_agent",
+        "next_agent", "handover_status", "route", "primary_keyword", "supporting_terms", "search_intent", "title",
         "meta_description", "destination_service", "related_routes", "approved_areas",
         "local_evidence", "approved_claims", "headings", "copy_status", "article_copy",
-        "images", "seo_validation", "source_refs", "workflow", "handoff_status", "content_approval",
+        "images", "seo_validation", "source_refs", "upstream_outputs", "a3_editorial_decision",
+        "human_publication_approval", "content_approval",
     }
-    keys = set(re.findall(r"^([a-z_]+):", block, re.M))
+    keys = set(re.findall(r"^([a-z0-9_]+):", block, re.M))
     missing = sorted(required - keys)
     if missing:
         fail(f"handover schema missing fields: {', '.join(missing)}")
@@ -73,11 +75,16 @@ def validate_handover_schema() -> None:
             fail(f"handover field {field} must start a list")
     if not re.search(r"^seo_validation:\s*$", block, re.M):
         fail("handover field seo_validation must start a mapping")
-    if not re.search(r"^workflow:\s*$", block, re.M):
-        fail("handover field workflow must start a mapping")
-    for field in ("seo_stage", "local_evidence_stage", "content_stage", "editorial_stage"):
+    if not re.search(r"^upstream_outputs:\s*$", block, re.M):
+        fail("handover field upstream_outputs must start a mapping")
+    for field in ("a1_research", "a2_content_package"):
         if not re.search(rf"^  {field}:", block, re.M):
-            fail(f"handover workflow missing field: {field}")
+            fail(f"handover upstream_outputs missing field: {field}")
+    if not re.search(r"^a3_editorial_decision:\s*$", block, re.M):
+        fail("handover field a3_editorial_decision must start a mapping")
+    for field in ("decision", "overall_score", "critical_failures", "corrections"):
+        if not re.search(rf"^  {field}:", block, re.M):
+            fail(f"handover editorial decision missing field: {field}")
     for field in ("volume", "difficulty", "serp_notes"):
         if not re.search(rf"^  {field}:", block, re.M):
             fail(f"handover SEO validation missing field: {field}")

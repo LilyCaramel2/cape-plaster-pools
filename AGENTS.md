@@ -67,6 +67,8 @@ Apply the supplied Caramel Digital Studio language protocol to all copy, comment
 - SEO agents own keyword research, SERP analysis and search prioritisation.
 - Content agents own article copy, tone, local climate interpretation, brand voice and editorial approval.
 - The website-build agent supplies technical briefs and acceptance criteria, then implements approved copy. Public article prose remains with the content agents.
+- CDS-SIOS routing: A1 Research Intelligence -> A2 SEO/GEO Content -> A3 Editorial Authority & Compliance -> A4 Technical SEO & Publishing. A5 handles later search and AI-visibility measurement.
+- A4 accepts production content only after an A3 PASS decision and explicit human publication approval. A4 returns an auditable publication record.
 
 ## Work log format
 
@@ -163,3 +165,12 @@ Append every agent action to the log. Include the date, agent or task name, bran
 - Files: `docs/seo/cpp-batch-4-content-agent-handover.md`, `scripts/validate_cpp_content_handover.py`, `docs/reports/cpp-batch-4-repository-health-check.md`, `skills/cpp-site-batch-governance/SKILL.md`, `AGENTS.md`
 - Result: The validator passes the expanded contract. The contract is ready for a separate content-agent skill, but this session has not executed or verified that external skill. Broad legacy scans remain unsuitable for release evidence because partial HTML files and pre-existing em dashes exist outside this narrow batch; targeted route and changed-file checks remain the applicable gate.
 - Next action: Commit and push this narrow governance and handover batch, update Issue #2, then await the Cloudflare agent response and approved content packages.
+
+### 2026-12-08, uploaded CDS-SIOS operating-system alignment
+
+- Agent or task: Manus, CPP website-build agent
+- Branch: `batch-3-audit-local-plan`
+- Action: Inspected the uploaded Caramel Agency Operating System pack and aligned the repository handover with A1 Research Intelligence, A2 SEO/GEO Content, A3 Editorial Authority & Compliance and A4 Technical SEO & Publishing.
+- Files: `skills/cpp-site-batch-governance/SKILL.md`, `docs/seo/cpp-batch-4-content-agent-handover.md`, `scripts/validate_cpp_content_handover.py`, `AGENTS.md`
+- Result: The repository contract now requires canonical handover identity, A1/A2 upstream outputs, an A3 PASS decision, human publication approval for production and an A4 publication record. The uploaded pack remains the external source system; only the CPP-specific controls are copied into the repository.
+- Next action: Run the updated validator, commit and push the alignment batch, then keep Issue #2 current.
