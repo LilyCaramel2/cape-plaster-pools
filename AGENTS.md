@@ -1,5 +1,20 @@
 # Cape Plaster & Pools repository agent board
 
+## Hard repository isolation rule
+
+This repository is the sole build and change target for Cape Plaster & Pools. The canonical repository is `LilyCaramel2/cape-plaster-pools`.
+
+- Read and change only this repository for CPP work.
+- Caramel Digital Studio repositories may be inspected as read-only references for reusable agent rules or workflows only. They are never CPP targets.
+- Before any write, confirm the repository URL, current path, target branch and client name. If the target is uncertain, stop and ask. Never infer a target from voice transcription, a repository description or inherited context.
+- Do not create branches, edit files, open or update issues, push commits, change deployment settings or deploy in a reference repository.
+- Keep CPP branding, content, credentials, issues and deployment state isolated from all other clients and builds.
+
+### Incident warning, 2026-12-08
+
+An agent incorrectly inspected Caramel Digital Studio repositories while this CPP task was active because inherited context was treated as the target instead of reference-only context. No repository changes or pushes were made. This warning remains here so every future agent checks the exact CPP repository before any inspection that could lead to a write, and before every write operation.
+
+
 ## Read first
 
 Every agent reads this file before inspecting or changing the repository. Every agent checks the current agents-board issue before starting work. Issue #1 is occupied by the repository's first pull request. GitHub assigned the agents board to Issue #2. Issue #2 records current work, completed work, active work, open risks, branch previews, test status and next actions.
