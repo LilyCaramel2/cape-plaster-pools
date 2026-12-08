@@ -93,3 +93,21 @@ Append every agent action to the log. Include the date, agent or task name, bran
 - Files: `/home/ubuntu/skills/cpp-site-batch-governance/SKILL.md`, `docs/website/cpp-batch-1-implementation-presentation-script.md`, `docs/operations/cpp-hubspot-cloudflare-deployment-v1.md`, Batch 2 Markdown files
 - Result: Skill validator passed. Markdown language and local-link checks passed. HTML metadata, H1, local-link, sitemap XML and HubSpot JavaScript checks passed. Commit `0933f4f` was pushed to `origin/batch-2-seo-content`, and Issue #2 was updated.
 - Next action: Review the pushed branch, validate live SE Ranking data, deploy a Cloudflare preview when credentials are available, and merge into `main` only after approval.
+
+### 2026-11-28, Batch 2 merge and Batch 3 planning
+
+- Agent or task: Manus, CPP website upgrade
+- Branch: `batch-3-seo-plan`
+- Action: Reviewed the `main...batch-2-seo-content` diff, created PR #3, ran the merge-gate checks, merged PR #3 into `main`, and prepared the Batch 3 keyword-cluster plan, blog-draft outline and Batch 2 summary report. Applied the supplied Caramel writing audit as an editorial control.
+- Files: `docs/seo/cpp-batch-3-keyword-clusters.md`, `docs/seo/cpp-batch-3-blog-drafts-outline.md`, `docs/reports/cpp-batch-2-validation-and-deployment-summary.md`
+- Result: PR #3 merged with SHA `57c3083e438e3cfac1b20daddee607defb6136d0`. Batch 3 planning files exist on the named branch. Live SE Ranking, Cloudflare Pages and HubSpot checks remain account-dependent.
+- Next action: Validate the Batch 3 clusters in SE Ranking, collect approved evidence and draft the selected articles in a separate content batch.
+
+### 2026-11-28, Batch 3 first blog publication
+
+- Agent or task: Manus, CPP website upgrade
+- Branch: `batch-3-seo-plan`
+- Action: Built the reusable static blog template, created the first crawler-readable pool leak assessment route, and added the route to the sitemap.
+- Files: `docs/website/cpp-blog-static-template.html`, `blog/pool-leak-assessment-cape-town/index.html`, `sitemap.xml`
+- Result: HTML metadata, one-H1, local-link, asset, JSON-LD, sitemap XML, JavaScript syntax and writing-audit checks passed. The route uses the existing CPP partials, stylesheet, Tailwind CDN, canonical metadata, social metadata, BlogPosting JSON-LD, internal service links and a WhatsApp enquiry CTA.
+- Next action: Commit and push the publication batch, then deploy through Cloudflare Pages when project access is available.
