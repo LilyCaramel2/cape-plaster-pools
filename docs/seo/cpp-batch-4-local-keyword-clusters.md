@@ -4,6 +4,8 @@
 **Status:** Planning only. Validate volume, difficulty and live SERPs in SE Ranking before drafting.  
 **Local source rule:** Area names below appear in existing CPP repository material. Climate detail, project examples, material preferences and service boundaries require the user’s additional source material or an approved CPP record.
 
+**Technical handover:** `docs/seo/cpp-batch-4-content-agent-handover.md` defines the package required before route implementation.
+
 ## Planning direction
 
 Batch 4 uses service-led local articles rather than thin suburb pages. Each article must solve a real homeowner question, carry one primary search intent and connect to a relevant service page. A local area enters the final article after three checks: the area appears in approved CPP material, the service is available there, and the article contains useful evidence specific to the area or property context.

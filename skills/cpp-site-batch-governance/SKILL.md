@@ -1,0 +1,59 @@
+---
+name: cpp-site-batch-governance
+description: Govern Cape Plaster & Pools website-build batches across GitHub, static HTML, SEO handovers, Cloudflare Pages and HubSpot. Use for repository changes, route implementation, technical blog briefs, deployment checks and release validation.
+---
+
+# CPP website-build batch governance
+
+## Begin with repository state
+
+Read the repository `AGENTS.md` and GitHub Issue #2 before every change. Check status, local branches, remote branches, recent commits and active preview branches. Record work start, scope, files and risks in the agents board.
+
+## Role boundary
+
+The website-build agent owns repository structure, static HTML routes, metadata implementation, internal links, sitemap updates, validation and deployment evidence. SEO agents own keyword research, SERP analysis and search prioritisation. Content agents own article copy, tone, local context, climate interpretation and editorial approval. Implement approved copy after handover. Keep public article prose with the content agents.
+
+## Work in narrow batches
+
+Create a named branch for multi-file work. Define the route list and file list before editing. Keep the approved production origin in one configuration source. Change canonical, Open Graph, schema and sitemap URLs only after the domain owner confirms the exact replacement domain.
+
+## Build crawler-readable pages
+
+Use static HTML with meaningful body content in the initial response. Give each indexable route a unique title, meta description, canonical URL, Open Graph fields, Twitter card, one H1, useful H2 sections, internal links, descriptive image alt text and appropriate JSON-LD. Keep one search intent per URL. Avoid thin suburb pages.
+
+## Technical handover contract
+
+Accept these fields from SEO and content agents before route implementation:
+
+- approved route and primary keyword
+- search intent and destination service route
+- approved title and meta description
+- final article copy and headings
+- approved local evidence, images and alt text
+- claims, service-area and climate approvals
+- internal-link targets
+
+Return these fields after implementation:
+
+- branch and commit
+- route list
+- canonical and sitemap URLs
+- validation results
+- deployment provider, environment, URL, status and timestamp
+- remaining account or DNS dependencies
+
+## Verify before commit
+
+Run HTML metadata and link checks, sitemap XML validation, JavaScript syntax checks, JSON-LD validation, restricted-term and em-dash scans, and `git diff --check`. Review the full diff and staged file list. Commit with a specific message, push the branch, and update `AGENTS.md` and Issue #2.
+
+## Cloudflare and domain controls
+
+Treat Cloudflare Pages as the sole HTML origin. Verify the Pages project, production branch, build output, custom domain and DNS records before claiming publication. A GitHub deployment created by another provider leaves Cloudflare publication unverified. A missing DNS answer blocks live HTTP validation. Record the exact domain, Pages project hostname, DNS record type, provider, environment, URL, commit, status and timestamp.
+
+## HubSpot security
+
+Keep HubSpot credentials in Cloudflare Pages secrets. Use a Pages Function for private API calls. Validate origin, request size, fields, email and approved service values. Never place a private token in HTML, browser JavaScript, Markdown or logs.
+
+## Reusable work log
+
+Record date, task, branch, action, files, result, test evidence and next action in `AGENTS.md` and Issue #2. Keep the record brief and factual.

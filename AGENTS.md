@@ -127,3 +127,12 @@ Append every agent action to the log. Include the date, agent or task name, bran
 - Files: `docs/reports/cpp-pool-leak-page-seo-audit.md`, `docs/seo/cpp-batch-4-local-keyword-clusters.md`, `docs/seo/cpp-batch-4-local-blog-briefs.md`, `AGENTS.md`
 - Result: GitHub reported a successful Production status created by `vercel[bot]` with a Vercel preview target. The intended custom domain failed DNS resolution from the audit environment, and the live fetch channel returned no extractable content for the custom domain. Cloudflare publication and canonical-domain indexing readiness remain unverified.
 - Next action: Confirm Cloudflare Pages project and DNS ownership, then re-run raw HTTP checks. Receive approved SEO and content-agent copy before creating any further public article route.
+
+### 2026-12-08, replacement-domain and content-agent handover preparation
+
+- Agent or task: Manus, CPP website-build agent
+- Branch: `batch-3-audit-local-plan`
+- Action: Reviewed the Batch 4 local keyword plan and technical briefs, inspected repository provider configuration and GitHub deployment records, checked public DNS for the old and proposed domains, created a Cloudflare replacement-domain runbook, created a content-agent handover contract, and added the CPP governance skill to the repository.
+- Files: `docs/operations/cpp-cloudflare-domain-migration.md`, `docs/seo/cpp-batch-4-content-agent-handover.md`, `docs/seo/cpp-batch-4-local-keyword-clusters.md`, `skills/cpp-site-batch-governance/SKILL.md`, `AGENTS.md`
+- Result: No Wrangler or Cloudflare project configuration exists in the repository. Recent GitHub deployments were created by `vercel[bot]`. Public DNS returned no A, CNAME or NS answers for the old `.co.za` host or proposed `.homes` host. Skill validation, static route checks, sitemap XML parsing, JavaScript syntax and whitespace checks passed.
+- Next action: Register and confirm the replacement domain, connect the confirmed Cloudflare Pages project, configure DNS, then update canonical and sitemap URLs in a separate controlled batch. Await the SEO and content-agent handover package before implementing routes.
